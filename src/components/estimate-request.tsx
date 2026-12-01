@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, type City, type Service } from "@/config/site";
+import { companyLeadParams, formLeadAttrs } from "@/lib/tracking";
 import type { Listing } from "@/types/listing";
 
 const fieldClassName =
@@ -45,6 +46,7 @@ export function EstimateRequest({
         method="POST"
         acceptCharset="UTF-8"
         className="mt-3 grid gap-3 rounded-[14px] border border-border bg-muted/40 p-4"
+        {...formLeadAttrs(companyLeadParams(listing.name, listing.city_slug || city.slug))}
       >
         <p className="text-[13px] leading-[20px] text-muted-foreground">
           Ask for a {label.toLowerCase()} estimate from {listing.name}.
@@ -94,6 +96,7 @@ export function EstimateRequest({
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="company_name" value={listing.name} />
+        <input type="hidden" name="company_slug" value={companyLeadParams(listing.name, listing.city_slug || city.slug).company_slug} />
         <input type="hidden" name="company_bbb_profile" value={listing.profile_url} />
         <input type="hidden" name="page_url" value={pageUrl} />
         <input type="hidden" name="city" value={city.name} />
