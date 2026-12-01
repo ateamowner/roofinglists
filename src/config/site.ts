@@ -537,7 +537,7 @@ export const cities: City[] = [
     housing:
       "Mid-century industrial-adjacent streets and later infill, older Dayton housing nearby, not a Springboro subdivision.",
     storms:
-      "I-75-corridor wind plus ice on older flashing. Staging on tighter plant-era lots differs from a wide Beavercreek street.",
+      "I-75-corridor wind plus ice on older flashing. Staging on tighter plant-era lots takes planning that a wide suburban street does not.",
     localNote:
       "A Moraine gable next to the industrial corridor is not an Oakwood slate walk, even though the two cities share a Dayton-south border.",
   },

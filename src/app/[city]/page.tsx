@@ -21,6 +21,7 @@ import {
   hubTitle,
 } from "@/config/site";
 import { hubFaqs, hubIntro, serviceCardBlurb } from "@/lib/content";
+import { PageBlockHubNote, pageBlockHubFaqs } from "@/page-blocks";
 import { getCityCompanies, isThinHub } from "@/lib/listings";
 import {
   faqPageSchema,
@@ -72,7 +73,7 @@ export default async function CityHubPage({
 
   const roofRepair = getService("roof-repair");
   const parent = getParentCity(city);
-  const questions = hubFaqs(city);
+  const questions = pageBlockHubFaqs(city, hubFaqs(city));
   const intro = hubIntro(city);
   const listings = getCityCompanies(
     city.slug,
@@ -132,6 +133,7 @@ export default async function CityHubPage({
               </p>
             ))
           )}
+          <PageBlockHubNote city={city} />
           <Disclosure city={city} className="mt-4" />
 
           {roofRepair ? (

@@ -39,6 +39,15 @@ import {
   seasonalCostLead,
   seasonalFaqs,
 } from "@/seasonal";
+import {
+  PageBlockCostLines,
+  PageBlockSection,
+  pageBlockCostLead,
+  pageBlockDescription,
+  pageBlockFaqs,
+  pageBlockH1,
+  pageBlockTitle,
+} from "@/page-blocks";
 
 export const dynamicParams = false;
 
@@ -61,9 +70,14 @@ export async function generateMetadata({
   const service = getService(serviceSlug);
   if (!city || !service) return {};
 
-  const title = pageTitle(service, city);
   const listingCount = getListings(city.slug, service.slug).length;
-  const description = metaDescription(city, service, listingCount);
+  const title = pageBlockTitle(city, service, pageTitle(service, city));
+  const description = pageBlockDescription(
+    city,
+    service,
+    listingCount,
+    metaDescription(city, service, listingCount)
+  );
   return {
     title,
     description,
@@ -85,12 +99,16 @@ export default async function ServicePage({
   const service = getService(serviceSlug);
   if (!city || !service) notFound();
 
-  const heading = lockedH1(service, city);
+  const heading = pageBlockH1(city, service, lockedH1(service, city));
   const intro = introParagraphs(city, service);
   const choose = howToChoose(city, service);
   const cost = costGuideCopy(city);
   const listings = getListings(city.slug, service.slug);
-  const questions = seasonalFaqs(city, service, faqs(city, service, listings));
+  const questions = pageBlockFaqs(
+    city,
+    service,
+    seasonalFaqs(city, service, faqs(city, service, listings))
+  );
   const itemList = listingsItemListSchema(city, service, listings);
 
   return (
@@ -142,11 +160,16 @@ export default async function ServicePage({
           <HowToChoose content={choose} />
           <CostGuide
             content={cost}
-            lead={seasonalCostLead(city, service, cost.paragraphs[0])}
+            lead={
+              pageBlockCostLead(city, service, cost.paragraphs[0]) ??
+              seasonalCostLead(city, service, cost.paragraphs[0])
+            }
           >
             <SeasonalCostLines city={city} service={service} />
+            <PageBlockCostLines city={city} service={service} />
           </CostGuide>
           <SeasonalSection city={city} service={service} />
+          <PageBlockSection city={city} service={service} />
           <FaqList faqs={questions} />
           <AdSlot />
           <RelatedServiceLinks city={city} current={service} />
