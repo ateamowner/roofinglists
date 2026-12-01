@@ -22,6 +22,7 @@ import {
   webSiteSchema,
 } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
+import { HeroArt } from "@/theme/hero-art";
 
 const title = `Roofing Companies in Dayton, Columbus & Cincinnati`;
 const description =
@@ -38,35 +39,42 @@ export default function HomePage() {
   const questions = homeFaqs();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <div className="w-full">
       <JsonLd
         data={[organizationSchema(), webSiteSchema(), faqPageSchema(questions)]}
       />
-      <section className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_22rem]">
-        <div id="hero">
-          <p className="text-[13px] font-medium leading-[18px] text-primary">
-            {site.tagline}
-          </p>
-          <h1 className="mt-2 font-heading text-[clamp(1.5rem,6.2vw,2rem)] font-semibold leading-[1.25] tracking-tight text-balance md:text-[40px] md:leading-[48px]">
-            Roof issue? Compare verified local roofers, then request an estimate.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-[26px]">
-            {site.name} is a directory, not a contractor. Paid spots, when they
-            exist, are labeled.
-          </p>
-          <TrustStrip className="mt-4" />
-          <p className="mt-5 max-w-2xl text-base leading-[26px] text-muted-foreground">
-            Each Dayton / Miami Valley, Columbus / Franklin County, and
-            Cincinnati / Hamilton County service page lists up to three roofing
-            companies, each checked against its own website and BBB profile.
-            Every card has a Request an estimate button. We do not copy star
-            ratings, and we never sell your request.
-          </p>
-          <Disclosure className="mt-3 max-w-2xl" />
+      <div className="relative isolate overflow-hidden">
+        <HeroArt />
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 md:grid-cols-[minmax(0,1fr)_22rem]">
+          <div id="hero">
+            <p className="type-label flex items-center gap-2 font-medium text-muted-foreground">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+              {site.tagline}
+            </p>
+            <h1 className="mt-2 font-heading text-[clamp(1.5rem,6.2vw,2rem)] font-semibold leading-[1.25] tracking-tight text-balance md:text-[40px] md:leading-[48px]">
+              Roof issue? Compare verified local roofers, then request an estimate.
+            </h1>
+            <p className="type-serif mt-5 max-w-xl text-[22px] leading-[1.25] text-foreground/90 sm:text-[26px]">
+              {site.name} is a directory, not a contractor. Paid spots, when they
+              exist, are labeled.
+            </p>
+            <TrustStrip className="mt-4" />
+            <p className="mt-5 max-w-2xl text-base leading-[26px] text-muted-foreground">
+              Each Dayton / Miami Valley, Columbus / Franklin County, and
+              Cincinnati / Hamilton County service page lists up to three roofing
+              companies, each checked against its own website and BBB profile.
+              Every card has a Request an estimate button. We do not copy star
+              ratings, and we never sell your request.
+            </p>
+            <Disclosure className="mt-3 max-w-2xl" />
+          </div>
+          <QuoteFormLoader />
+        </section>
         </div>
-        <QuoteFormLoader />
-      </section>
+      </div>
 
+      <div className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6">
       <CityCardGrid
         regions={cityRegionOrder.map((region) => {
           const copy = cityRegionHeadings[region];
@@ -125,6 +133,7 @@ export default function HomePage() {
 
       <FaqList faqs={questions} />
       <AdSlot />
+      </div>
     </div>
   );
 }

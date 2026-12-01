@@ -3,6 +3,8 @@
  * Theme tokens live here so a rebrand is one file.
  */
 
+import { siteTheme } from "@/theme/tokens";
+
 export const site = {
   name: "RoofingLists",
   legalName: "RoofingLists",
@@ -27,21 +29,8 @@ export const site = {
   ] as const,
   /** Date the listed companies were last checked against their own site and BBB profile. */
   listingsCheckedOn: "Nov 27, 2026",
-  theme: {
-    background: "#f4efe8",
-    foreground: "#1c1916",
-    card: "#fffdf9",
-    primary: "#5c2a1a",
-    primaryForeground: "#fdf6ee",
-    muted: "#e8e0d4",
-    mutedForeground: "#4a4338",
-    accent: "#e8c9a0",
-    accentForeground: "#3d2a12",
-    border: "#E0D6C8",
-    featured: "#8a4b12",
-    ring: "#5c2a1a",
-    exclusive: "#3d1f14",
-  },
+  /** Theme tokens live in src/theme/tokens.ts (accent, logo, hero). */
+  theme: siteTheme,
 } as const;
 
 export type ListingTier = "standard" | "featured" | "exclusive";

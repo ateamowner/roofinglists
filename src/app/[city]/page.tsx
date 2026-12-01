@@ -81,7 +81,11 @@ export default async function CityHubPage({
   const itemList = hubListingsItemListSchema(city, listings);
 
   return (
-    <article className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <article className="relative isolate mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div
+        aria-hidden="true"
+        className="hero-glow pointer-events-none absolute left-1/2 top-0 -z-10 h-[520px] w-screen -translate-x-1/2 opacity-80"
+      />
       <JsonLd
         data={[
           publisherLocalBusiness(city),
@@ -97,7 +101,7 @@ export default async function CityHubPage({
         ]}
       />
 
-      <div className="mt-4 grid gap-8 md:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1fr)_22rem]">
         <div id="hero">
           <p className="text-[13px] font-medium leading-[18px] text-primary">
             {city.state}
