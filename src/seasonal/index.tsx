@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { City, Service } from "@/config/site";
 import type { Faq } from "@/lib/content";
 import * as iceDamsWinterLeaks202612 from "./ice-dams-winter-leaks-2026-12";
+import * as stormDamageInsuranceOhio202612 from "./storm-damage-insurance-ohio-2026-12";
 import { seasonalRegistry } from "./registry";
 
 /** A seasonal block: optional cost-guide lead/lines, section, and FAQ edits. */
@@ -14,6 +15,7 @@ export type SeasonalBlock = {
 
 const blocks: Record<string, SeasonalBlock> = {
   "ice-dams-winter-leaks-2026-12": iceDamsWinterLeaks202612,
+  "storm-damage-insurance-ohio-2026-12": stormDamageInsuranceOhio202612,
 };
 
 function blockFor(city: City, service: Service): SeasonalBlock | undefined {
