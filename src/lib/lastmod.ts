@@ -17,14 +17,15 @@ import path from "node:path";
  *
  * Page-scoped template changes: a commit whose message carries the trailer
  * `Lastmod-Scope: seasonal` or `Lastmod-Scope: shared-cost` does not move the
- * shared template date. Use `seasonal` only when the template edits are hooks
- * that render nothing unless a page is listed in src/seasonal/registry.ts.
- * Those pages are dated from their registry line and their block file instead
- * (see seasonalDates). Use `shared-cost` when updating the default national
- * repair range so lastmod moves on the homepage and on service pages that
- * still show that line (roof-replacement and roof-inspection), not on pages
- * whose seasonal block already overrides it. src/lib/lastmod.ts itself is not
- * page content and is left out of the template date.
+ * shared template date. Use `seasonal` when the template edits are hooks
+ * that render nothing unless a page is listed in src/seasonal/registry.ts or
+ * src/page-blocks/registry.ts. Those pages are dated from their registry line
+ * and their block file instead (see seasonalDates and pageBlockDates). Use
+ * `shared-cost` when updating the default national repair range so lastmod
+ * moves on the homepage and on service pages that still show that line
+ * (roof-replacement and roof-inspection), not on pages whose seasonal or
+ * page block already overrides it. src/lib/lastmod.ts itself is not page
+ * content and is left out of the template date.
  *
  * actions/checkout makes a shallow clone, so the first call deepens it with
  * `git fetch --unshallow` (checkout leaves the token in place for this). If the
@@ -250,27 +251,42 @@ function templateDate(pathspecs: string[]): Date | undefined {
 
 const SEASONAL_DIR = "src/seasonal";
 const SEASONAL_REGISTRY = `${SEASONAL_DIR}/registry.ts`;
+const PAGE_BLOCK_DIR = "src/page-blocks";
+const PAGE_BLOCK_REGISTRY = `${PAGE_BLOCK_DIR}/registry.ts`;
 
-/**
- * Newest date per "city:service" listed in src/seasonal/registry.ts: the
- * registry line itself, its block file, and the shared src/seasonal/index.tsx.
- */
-function seasonalDates(): Map<string, Date> {
-  const map = keyedCopyDates(SEASONAL_REGISTRY);
+function registryBlockDates(registryFile: string, dir: string): Map<string, Date> {
+  const map = keyedCopyDates(registryFile);
   const blockDates = new Map<string, Date | undefined>();
-  for (const line of readLines(SEASONAL_REGISTRY)) {
+  for (const line of readLines(registryFile)) {
     const m = line.match(/^\s+"([a-z0-9-]+:[a-z0-9-]+)":\s*"([a-z0-9-]+)"/);
     if (!m) continue;
     const [, key, block] = m;
     if (!blockDates.has(block)) {
       blockDates.set(
         block,
-        lastCommitDate([`${SEASONAL_DIR}/${block}.tsx`, `${SEASONAL_DIR}/index.tsx`])
+        lastCommitDate([`${dir}/${block}.tsx`, `${dir}/index.tsx`])
       );
     }
     bump(map, key, blockDates.get(block));
   }
   return map;
+}
+
+/**
+ * Newest date per "city:service" listed in src/seasonal/registry.ts: the
+ * registry line itself, its block file, and the shared src/seasonal/index.tsx.
+ */
+function seasonalDates(): Map<string, Date> {
+  return registryBlockDates(SEASONAL_REGISTRY, SEASONAL_DIR);
+}
+
+/**
+ * Newest date per "city:service" or "city:hub" listed in
+ * src/page-blocks/registry.ts: the registry line, its block file, and
+ * src/page-blocks/index.tsx.
+ */
+function pageBlockDates(): Map<string, Date> {
+  return registryBlockDates(PAGE_BLOCK_REGISTRY, PAGE_BLOCK_DIR);
 }
 
 /** Pages that still show the shared national repair range (not a seasonal override). */
@@ -307,6 +323,7 @@ let cache:
       copy: Map<string, Date>;
       listings: Map<string, Date>;
       seasonal: Map<string, Date>;
+      pageBlocks: Map<string, Date>;
       sharedCost?: Date;
     }
   | undefined;
@@ -332,6 +349,7 @@ function load() {
     copy: keyedCopyDates("src/lib/local-copy.ts"),
     listings: listingDates("data/listings.json"),
     seasonal: seasonalDates(),
+    pageBlocks: pageBlockDates(),
     sharedCost: sharedCostDate(),
   };
   return cache;
@@ -364,6 +382,7 @@ export function servicePageLastmod(
     d.copy.get(key),
     d.listings.get(key),
     d.seasonal.get(key),
+    d.pageBlocks.get(key),
     SHARED_COST_SERVICES.has(serviceSlug) ? d.sharedCost : undefined
   );
 }
@@ -377,6 +396,7 @@ export function cityPageLastmod(
   return newest(
     d.template,
     d.city.get(citySlug),
+    d.pageBlocks.get(`${citySlug}:hub`),
     ...serviceSlugs.map((s) => d.listings.get(`${citySlug}:${s}`))
   );
 }

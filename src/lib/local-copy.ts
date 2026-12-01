@@ -26,7 +26,7 @@ const copy: Record<string, string> = {
   "beavercreek-oh:storm-damage":
     "East-side open lots see wind that a Dayton alley does not. After a Miami Valley storm, look for creased architectural tabs and granule piles in gutters, then decide repair vs replacement from photos, not a county average we made up.",
   "beavercreek-oh:roof-inspection":
-    "Check HOA-visible planes, ridge vents, and whether the architectural shingles still have granule. Wright-Patterson-adjacent housing is newer on average than Fairborn’s downtown, but age still varies street to street.",
+    "A Beavercreek roof inspection is a written walk of the covering, flashing, vents, and attic on a specific Beavercreek house, usually a 1960s–2000s architectural-shingle colonial or two-story east of Dayton near Wright-Patterson Air Force Base. Ask them to note granule loss, ridge-vent condition, and any HOA-visible planes. Age still varies street to street. This URL is only for Beavercreek, Ohio roof inspections.",
 
   "centerville-oh:roof-repair":
     "Centerville repairs split between a historic downtown pitch, sometimes slate, and multi-facet colonials in Washington Township. More valleys mean more flashing. A leak in a north valley after ice is a common call.",
@@ -152,7 +152,7 @@ const copy: Record<string, string> = {
   "moraine-oh:storm-damage":
     "I-75-corridor wind lifts tabs on those simpler gables; ice still sits on older flashing. After a Miami Valley event, photograph the street plane and the attic. Access is a note, not a surcharge we invented.",
   "moraine-oh:roof-inspection":
-    "Walk remaining asphalt life, eave ice-dam marks, and whether a prior overlay already sits on a plant-era deck. Geometry is simpler than Centerville; the question is the covering, not the number of valleys.",
+    "Walk remaining asphalt life, eave ice-dam marks, and whether a prior overlay already sits on a plant-era deck. Geometry is simpler than Centerville; the question is the covering, not the number of valleys. This page is for Moraine addresses along the I-75 corridor.",
 
   "bellbrook-oh:roof-repair":
     "Bellbrook repairs split between a historic Main Street pitch, older flashing, sometimes aged covering, and later Sugarcreek-edge architectural shingles. A north-valley ice leak downtown is not a later colonial flashing call.",
