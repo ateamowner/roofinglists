@@ -67,7 +67,7 @@ export default function HowWeListPage() {
         How companies get listed
       </h2>
       <p className="mt-3 leading-7">
-        We list up to three roofing companies on each city and service page.
+        We list up to four roofing companies on each city and service page.
         Before a company goes on a page, we check its own website and its BBB
         profile for its name, street address, phone, the services it offers,
         when it started, and whether it serves that city (named on its site or
@@ -77,11 +77,14 @@ export default function HowWeListPage() {
       </p>
       <p className="mt-3 leading-7">
         Ohio does not license roofing contractors at the state level, so there
-        is no state license number to rank on. Order on each page is: companies
-        based in that city first, then companies based in the same county, then
-        years in business. Every company listed today is a BBB Accredited
-        Business. We do not copy star ratings or review counts; each company
-        name links to its own BBB profile so you can read its record there.
+        is no state license number to rank on. The default order on each page
+        is companies based in that city first, then companies based in the same
+        county, then years in business. Some positions are editorial
+        placements, which can appear above or between companies the default
+        order would have ranked differently. Every company listed today is a
+        BBB Accredited Business. We do not copy star ratings or review counts;
+        each company name links to its own BBB profile so you can read its
+        record there.
       </p>
       <p className="mt-3 leading-7">
         A page with fewer than three verified companies is kept out of search

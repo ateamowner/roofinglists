@@ -62,7 +62,7 @@ export default function HomePage() {
             <TrustStrip className="mt-4" />
             <p className="mt-5 max-w-2xl text-base leading-[26px] text-muted-foreground">
               Each Dayton / Miami Valley, Columbus / Franklin County, and
-              Cincinnati / Hamilton County service page lists up to three roofing
+              Cincinnati / Hamilton County service page lists up to four roofing
               companies, each checked against its own website and BBB profile.
               Every card has a Request an estimate button. We do not copy star
               ratings, and we never sell your request.
