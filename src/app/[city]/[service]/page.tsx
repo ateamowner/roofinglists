@@ -33,6 +33,12 @@ import {
   servicePageBreadcrumbs,
 } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
+import {
+  SeasonalCostLines,
+  SeasonalSection,
+  seasonalCostLead,
+  seasonalFaqs,
+} from "@/seasonal";
 
 export const dynamicParams = false;
 
@@ -84,7 +90,7 @@ export default async function ServicePage({
   const choose = howToChoose(city, service);
   const cost = costGuideCopy(city);
   const listings = getListings(city.slug, service.slug);
-  const questions = faqs(city, service, listings);
+  const questions = seasonalFaqs(city, service, faqs(city, service, listings));
   const itemList = listingsItemListSchema(city, service, listings);
 
   return (
@@ -134,7 +140,13 @@ export default async function ServicePage({
         <div className="md:col-start-1">
           <ListingsBlock listings={listings} city={city} service={service} />
           <HowToChoose content={choose} />
-          <CostGuide content={cost} />
+          <CostGuide
+            content={cost}
+            lead={seasonalCostLead(city, service, cost.paragraphs[0])}
+          >
+            <SeasonalCostLines city={city} service={service} />
+          </CostGuide>
+          <SeasonalSection city={city} service={service} />
           <FaqList faqs={questions} />
           <AdSlot />
           <RelatedServiceLinks city={city} current={service} />
