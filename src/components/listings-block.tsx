@@ -83,14 +83,14 @@ export function ListingsBlock({
         </Link>
       </p>
       <ol className="mt-4 space-y-4">
-        {listings.map((listing) => (
+        {listings.map((listing, index) => (
           <li
             key={`${listing.tier}-${listing.name}`}
             className="rounded-[14px] border border-border bg-card p-5 shadow-[0_12px_32px_rgba(19,32,43,0.10)]"
           >
             <span className="text-xs font-medium text-muted-foreground">
               {TIER_LABEL[listing.tier]}
-              {listing.rank ? ` #${listing.rank}` : ""}
+              {` #${index + 1}`}
             </span>
             <h3 className="mt-1 font-heading text-lg font-semibold">
               <a

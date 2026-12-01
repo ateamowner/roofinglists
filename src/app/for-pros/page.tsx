@@ -56,12 +56,15 @@ export default function ForProsPage() {
       <p className="mt-3 leading-7">
         Listings on Dayton / Miami Valley, Columbus / Franklin County, and
         Cincinnati / Hamilton County pages are free and editorial. We add up to
-        three companies per city and service after checking each company&apos;s
+        four companies per city and service after checking each company&apos;s
         own website and BBB profile: name, street address, phone, services, the
         year it started, and whether it serves that city. Ohio has no state
-        roofing license, so order is based on where the company is based, years
-        in business, and BBB accreditation. We do not copy star ratings or
-        review counts, and each card links the company&apos;s own BBB profile.
+        roofing license, so the default order is where the company is based,
+        then years in business and BBB accreditation. Some positions are
+        editorial placements, which can appear above or between companies the
+        default order would have ranked differently. We do not copy star
+        ratings or review counts, and each card links the company&apos;s own
+        BBB profile.
       </p>
       <p className="mt-3 leading-7">
         Estimate requests sent from a company card go to the {site.name} inbox
