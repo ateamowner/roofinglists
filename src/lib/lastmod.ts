@@ -16,12 +16,15 @@ import path from "node:path";
  * omitted rather than faked with the build time.
  *
  * Page-scoped template changes: a commit whose message carries the trailer
- * `Lastmod-Scope: seasonal` does not move the shared template date. Use it only
- * when the template edits are hooks that render nothing unless a page is listed
- * in src/seasonal/registry.ts. Those pages are dated from their registry line
- * and their block file instead (see seasonalDates), so a seasonal block bumps
- * only the pages that show it. src/lib/lastmod.ts itself is not page content
- * and is left out of the template date.
+ * `Lastmod-Scope: seasonal` or `Lastmod-Scope: shared-cost` does not move the
+ * shared template date. Use `seasonal` only when the template edits are hooks
+ * that render nothing unless a page is listed in src/seasonal/registry.ts.
+ * Those pages are dated from their registry line and their block file instead
+ * (see seasonalDates). Use `shared-cost` when updating the default national
+ * repair range so lastmod moves on the homepage and on service pages that
+ * still show that line (roof-replacement and roof-inspection), not on pages
+ * whose seasonal block already overrides it. src/lib/lastmod.ts itself is not
+ * page content and is left out of the template date.
  *
  * actions/checkout makes a shallow clone, so the first call deepens it with
  * `git fetch --unshallow` (checkout leaves the token in place for this). If the
@@ -75,21 +78,30 @@ function lastCommitDate(paths: string[]): Date | undefined {
   return out ? new Date(out) : undefined;
 }
 
-/** Committer time for every line of a file (index 0 = line 1). */
-function blameLineDates(file: string): Date[] {
+type BlameLine = { date: Date; sha: string };
+
+/** Committer time and SHA for every line of a file (index 0 = line 1). */
+function blameLines(file: string): BlameLine[] {
   if (!existsSync(path.join(root, file)) || !haveHistory()) return [];
   const out = git(["blame", "--line-porcelain", "--", file]);
   if (!out) return [];
-  const dates: Date[] = [];
+  const rows: BlameLine[] = [];
   let current: Date | undefined;
+  let sha = "";
   for (const line of out.split("\n")) {
-    if (line.startsWith("committer-time ")) {
+    if (/^[0-9a-f]{40} /.test(line)) {
+      sha = line.slice(0, 40);
+    } else if (line.startsWith("committer-time ")) {
       current = new Date(Number(line.slice(15)) * 1000);
     } else if (line.startsWith("\t")) {
-      if (current) dates.push(current);
+      if (current && sha) rows.push({ date: current, sha });
     }
   }
-  return dates;
+  return rows;
+}
+
+function blameLineDates(file: string): Date[] {
+  return blameLines(file).map((row) => row.date);
 }
 
 function readLines(file: string): string[] {
@@ -142,8 +154,14 @@ function cityBlockDates(file: string): {
     if (slug) bump(map, slug, dates[i]);
   }
   // Lines outside the cities array (services, titles, helpers) are shared.
+  // Skip Lastmod-Scope commits so a scoped copy change does not bump every URL.
+  const meta = blameLines(file);
   const outside = newest(
-    ...dates.filter((_, i) => i < start || i > end)
+    ...dates.filter((_, i) => {
+      if (!(i < start || i > end)) return false;
+      const sha = meta[i]?.sha;
+      return !(sha && isScopedCommit(sha, [], []));
+    })
   );
   return { map, outside };
 }
@@ -196,7 +214,7 @@ function listingDates(file: string): Map<string, Date> {
   return map;
 }
 
-const SCOPE_TRAILER = /^Lastmod-Scope:\s*seasonal\s*$/m;
+const SCOPE_TRAILER = /^Lastmod-Scope:\s*(seasonal|shared-cost)\s*$/m;
 
 /** True when a commit (or everything a merge brings in) is marked page-scoped. */
 function isScopedCommit(sha: string, parents: string[], pathspecs: string[]): boolean {
@@ -255,6 +273,18 @@ function seasonalDates(): Map<string, Date> {
   return map;
 }
 
+/** Pages that still show the shared national repair range (not a seasonal override). */
+const SHARED_COST_SERVICES = new Set(["roof-replacement", "roof-inspection"]);
+const SHARED_COST_PATHS = [
+  "src/config/cost-range.ts",
+  "src/lib/content.ts",
+  "README.md",
+];
+
+function sharedCostDate(): Date | undefined {
+  return lastCommitDate(SHARED_COST_PATHS);
+}
+
 const TEMPLATE_PATHS = [
   "src/app/layout.tsx",
   ":(literal)src/app/[city]",
@@ -277,6 +307,7 @@ let cache:
       copy: Map<string, Date>;
       listings: Map<string, Date>;
       seasonal: Map<string, Date>;
+      sharedCost?: Date;
     }
   | undefined;
 
@@ -301,6 +332,7 @@ function load() {
     copy: keyedCopyDates("src/lib/local-copy.ts"),
     listings: listingDates("data/listings.json"),
     seasonal: seasonalDates(),
+    sharedCost: sharedCostDate(),
   };
   return cache;
 }
@@ -331,7 +363,8 @@ export function servicePageLastmod(
     d.city.get(citySlug),
     d.copy.get(key),
     d.listings.get(key),
-    d.seasonal.get(key)
+    d.seasonal.get(key),
+    SHARED_COST_SERVICES.has(serviceSlug) ? d.sharedCost : undefined
   );
 }
 
@@ -353,6 +386,7 @@ export function homePageLastmod(): Date | undefined {
   const d = load();
   return newest(
     staticPageLastmod("src/app/page.tsx"),
+    d.sharedCost,
     ...d.city.values()
   );
 }

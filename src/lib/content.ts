@@ -1,3 +1,4 @@
+import { nationalCostRange } from "@/config/cost-range";
 import {
   cityRegion,
   costGuide,
@@ -181,7 +182,7 @@ export function faqs(city: City, service: Service, listings: Listing[] = []): Fa
     },
     {
       question: `What does ${service.name.toLowerCase()} cost in ${city.name}?`,
-      answer: `${site.name} does not publish a ${city.name}-specific price. The only dollar ranges we cite are national: roof replacement about $9,607 on average, and roof repair typically $395–$1,966 (${costGuide.sourceName}). Your job may be outside that range. Ask the company for a written number.`,
+      answer: `${site.name} does not publish a ${city.name}-specific price. The only dollar ranges we cite are national: ${nationalCostRange.faqClause}. Your job may be outside that range. Ask the company for a written number.`,
     },
     {
       question:
@@ -219,7 +220,7 @@ export function homeFaqs(): Faq[] {
     },
     {
       question: `Do you publish star ratings or city-specific prices?`,
-      answer: `No. ${site.name} does not copy star ratings or review counts, and does not invent company names, phones, licenses, or city-specific prices. Each listed company links to its own BBB profile. The only dollar ranges we cite are national: roof replacement about $9,607 on average, and roof repair typically $395–$1,966 (${costGuide.sourceName}).`,
+      answer: `No. ${site.name} does not copy star ratings or review counts, and does not invent company names, phones, licenses, or city-specific prices. Each listed company links to its own BBB profile. The only dollar ranges we cite are national: ${nationalCostRange.faqClause}.`,
     },
     {
       question: `What happens after I submit a form?`,
