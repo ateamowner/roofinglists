@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdSlot } from "@/components/ad-slot";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CostGuide } from "@/components/cost-guide";
@@ -131,6 +132,7 @@ export default async function ServicePage({
           <HowToChoose content={choose} />
           <CostGuide content={cost} />
           <FaqList faqs={questions} />
+          <AdSlot />
           <RelatedServiceLinks city={city} current={service} />
           <NearbyCityLinks city={city} service={service} />
         </div>

@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Disclosure } from "@/components/disclosure";
+import { site } from "@/config/site";
+import { shareMeta } from "@/lib/share-meta";
+
+const title = `About ${site.name}`;
+const description = `What ${site.name} is: a directory of roofing companies, not a contractor. How listings and estimate requests work.`;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/about/" },
+  ...shareMeta(title, description, "/about/"),
+};
+
+export default function AboutPage() {
+  return (
+    <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+      <h1 className="font-heading text-4xl font-semibold tracking-tight">About {site.name}</h1>
+      <Disclosure className="mt-4" />
+      <p className="mt-4 leading-7">
+        {site.name} ({site.domain}) is a directory of roofing companies. We are not a roofing contractor, we are not affiliated with the companies we list, and we do not perform roofing work.
+        Paid spots are labeled. We do not invent company names, star ratings,
+        or city-specific prices.
+      </p>
+
+      <h2 className="mt-8 font-heading text-2xl font-semibold">What this site is</h2>
+      <p className="mt-3 leading-7">
+        Listings are free and editorial. Companies appear only after we can cite a public source for the facts we publish. We do not invent company names, licenses, phones, URLs, years, or ratings. A company can buy a Featured spot ($99/month). Every Featured spot is labeled “Featured (paid placement)” and sits above standard listings. Featured is not exclusive and has no lead-count guarantee. Each listed company also has a request-an-estimate form on its card.
+      </p>
+      <p className="mt-3 leading-7">
+        The full method is on{" "}
+        <Link href="/how-we-list/" className="underline underline-offset-2">
+          How RoofingLists works
+        </Link>
+        .
+      </p>
+
+      <h2 className="mt-8 font-heading text-2xl font-semibold">Quote requests</h2>
+      <p className="mt-3 leading-7">
+        Homeowners use the quote form on a city or service page, or a request-an-estimate form on a company card. The form posts to Formsubmit and is delivered to the directory inbox. We use it to follow up on your request. If you asked for an estimate from a listed company, we may pass your contact details and job note to that company so it can reach you. We do not sell your request. We do not take card numbers on the homeowner form.
+      </p>
+
+      <h2 className="mt-8 font-heading text-2xl font-semibold">Contact</h2>
+      <p className="mt-3 leading-7">
+        Questions about the directory: use the form on the{" "}
+        <Link href="/contact/" className="underline underline-offset-2">
+          contact page
+        </Link>
+        . We do not publish a public email address on this site.
+      </p>
+    </article>
+  );
+}

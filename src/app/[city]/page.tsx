@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdSlot } from "@/components/ad-slot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -162,6 +163,7 @@ export default async function CityHubPage({
           </ul>
 
           <FaqList faqs={questions} />
+          <AdSlot />
           <NearbyCityLinks city={city} service={roofRepair} />
         </div>
         <aside className="md:sticky md:top-24 md:self-start">

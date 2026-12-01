@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdSlot } from "@/components/ad-slot";
 import { CityCardGrid } from "@/components/city-card-grid";
 import { Disclosure } from "@/components/disclosure";
 import { FaqList } from "@/components/faq-list";
@@ -123,6 +124,7 @@ export default function HomePage() {
       </section>
 
       <FaqList faqs={questions} />
+      <AdSlot />
     </div>
   );
 }
