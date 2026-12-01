@@ -307,10 +307,16 @@ function load() {
 
 /** lastmod for a top-level static page such as "/privacy/". */
 export function staticPageLastmod(pageFile: string): Date | undefined {
-  const paths = [pageFile, "src/app/layout.tsx", "src/components"].filter((p) =>
+  // The page file's own commit always counts, even when that commit is
+  // Lastmod-Scope: seasonal (so a new /sources/ page gets a real lastmod).
+  // Shared layout/components still skip scoped hook commits.
+  const shared = ["src/app/layout.tsx", "src/components"].filter((p) =>
     existsSync(path.join(root, p))
   );
-  return paths.length ? templateDate(paths) : undefined;
+  return newest(
+    lastCommitDate([pageFile]),
+    shared.length ? templateDate(shared) : undefined
+  );
 }
 
 /** lastmod for /<city>/<service>/. */
