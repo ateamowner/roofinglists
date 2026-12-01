@@ -4,6 +4,7 @@ import { MobileQuoteCta } from "@/components/mobile-quote-cta";
 import { AdSenseLoader } from "@/components/adsense-loader";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { GaScript } from "@/components/ga-script";
 import { site } from "@/config/site";
 import "./globals.css";
 import { shareImage } from "@/lib/share-meta";
@@ -89,6 +90,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <AdSenseLoader />
         <style>{`:root { ${themeVars}; }`}</style>
+        <GaScript />
         <SiteHeader />
         <main className="flex-1 pb-20 md:pb-0">{children}</main>
         <SiteFooter />

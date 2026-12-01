@@ -8,6 +8,13 @@ import {
   type City,
   type Service,
 } from "@/config/site";
+import {
+  companyLeadParams,
+  companySlug,
+  isCompanyWebsite,
+  leadAttrs,
+  withDirectoryUtm,
+} from "@/lib/tracking";
 import type { Listing } from "@/types/listing";
 
 const TIER_LABEL: Record<Listing["tier"], string> = {
@@ -91,6 +98,7 @@ export function ListingsBlock({
                 className="hover:underline"
                 rel="nofollow noopener"
                 target="_blank"
+                {...leadAttrs("lead_profile", companyLeadParams(listing.name, listing.city_slug || city.slug))}
               >
                 {listing.name}
               </a>
@@ -117,6 +125,7 @@ export function ListingsBlock({
                     <a
                       href={`tel:+1${listing.phone.replace(/\D/g, "")}`}
                       className="underline"
+                      {...leadAttrs("lead_call", companyLeadParams(listing.name, listing.city_slug || city.slug))}
                     >
                       {listing.phone}
                     </a>
@@ -155,12 +164,30 @@ export function ListingsBlock({
                 </dd>
               </div>
             </dl>
+            {listing.website && isCompanyWebsite(listing.website) ? (
+              <p className="mt-3">
+                <a
+                  href={withDirectoryUtm(listing.website, {
+                    domain: site.domain,
+                    citySlug: listing.city_slug || city.slug,
+                    companySlug: companySlug(listing.name),
+                  })}
+                  className="text-sm font-medium underline underline-offset-2"
+                  rel="nofollow noopener"
+                  target="_blank"
+                  {...leadAttrs("lead_website", companyLeadParams(listing.name, listing.city_slug || city.slug))}
+                >
+                  Visit website
+                </a>
+              </p>
+            ) : null}
             <p className="mt-3">
               <a
                 href={listing.profile_url}
                 className="text-sm font-medium underline underline-offset-2"
                 rel="nofollow noopener"
                 target="_blank"
+                {...leadAttrs("lead_profile", companyLeadParams(listing.name, listing.city_slug || city.slug))}
               >
                 View {listing.name} on BBB
               </a>
