@@ -12,7 +12,7 @@ import {
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["/", "/privacy/", "/about/", "/contact/", "/terms/", "/for-pros/", "/how-we-list/"].map((path) => ({
+  const staticRoutes = ["/", "/privacy/", "/about/", "/contact/", "/terms/", "/for-pros/", "/how-we-list/", "/sources/"].map((path) => ({
     url: `${site.url}${path}`,
     lastModified:
       path === "/"
