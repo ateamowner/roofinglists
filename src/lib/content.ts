@@ -176,7 +176,7 @@ export function faqs(city: City, service: Service, listings: Listing[] = []): Fa
       question: `Which ${service.name.toLowerCase()} companies are listed for ${city.name}, and how were they checked?`,
       answer:
         listedNames.length > 0
-          ? `This page lists ${joinAnd(listedNames)}. Each one was checked against its own website and its BBB profile (${site.listingsCheckedOn}) for name, address, phone, years in business, and whether it serves ${city.name}. Ohio has no state roofing license, so order is based on where the company is based, years in business, and BBB accreditation. We do not copy star ratings or review counts.`
+          ? `This page lists ${joinAnd(listedNames)}. Each one was checked against its own website and its BBB profile (${site.listingsCheckedOn}) for name, address, phone, years in business, and whether it serves ${city.name}. Ohio has no state roofing license, so the default order is where the company is based, then years in business and BBB accreditation. Some positions are editorial placements. We do not copy star ratings or review counts.`
           : `We are still verifying ${city.name} companies for this service. We only list a company after checking its own website and its BBB profile, and we do not invent companies to fill the page.`,
     },
     {
@@ -215,7 +215,7 @@ export function homeFaqs(): Faq[] {
     },
     {
       question: `How are companies chosen for a city page?`,
-      answer: `We list up to three roofing companies per city and service. Each one is checked against its own website and its BBB profile for name, address, phone, years in business, and the cities it serves. Ohio has no state roofing license, so order is based on where the company is based, years in business, and BBB accreditation. Listings are free.`,
+      answer: `We list up to four roofing companies per city and service. Each one is checked against its own website and its BBB profile for name, address, phone, years in business, and the cities it serves. Ohio has no state roofing license, so the default order is where the company is based, then years in business and BBB accreditation. Some positions are editorial placements. Listings are free.`,
     },
     {
       question: `Do you publish star ratings or city-specific prices?`,
