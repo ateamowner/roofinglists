@@ -4,6 +4,7 @@
  */
 
 import { siteTheme } from "@/theme/tokens";
+import { nationalCostRange } from "@/config/cost-range";
 
 export const site = {
   name: "RoofingLists",
@@ -1182,7 +1183,7 @@ export function pageTitle(service: Service, city: City): string {
 }
 
 export const costGuide = {
-  line: "Professional roof replacement costs about $9,607 on average nationally. Roof repair typically ranges from $395 to $1,966.",
+  line: nationalCostRange.lead,
   sourceName: "Angi 2026",
   sourceUrl:
     "https://www.angi.com/articles/how-much-does-roof-replacement-cost.htm",
