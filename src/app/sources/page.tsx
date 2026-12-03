@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 import { shareMeta } from "@/lib/share-meta";
 
 const PATH = "/sources/";
-const title = `Sources, ${site.name}`;
+const title = `Roofing Cost and Ohio Contractor Sources | ${site.name}`;
 const description =
   "Named sources RoofingLists cites for roof repair, inspection, ice dam, and storm costs, insurance facts, Ohio contractor checks, and Greene County permit rules. We do not invent city-specific prices.";
 

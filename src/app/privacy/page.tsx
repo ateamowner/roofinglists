@@ -4,7 +4,7 @@ import { Disclosure } from "@/components/disclosure";
 import { site } from "@/config/site";
 import { shareMeta } from "@/lib/share-meta";
 
-const title = `Privacy Policy, ${site.name}`;
+const title = `Privacy Policy: How ${site.name} Handles Estimate Requests`;
 const description =
   `How ${site.name} collects quote and estimate request data, where it goes, and what we never do with it.`;
 
