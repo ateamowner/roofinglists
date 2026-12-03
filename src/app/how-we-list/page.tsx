@@ -7,14 +7,16 @@ import { shareMeta } from "@/lib/share-meta";
 
 const PATH = "/how-we-list/";
 const title = `How ${site.name} Works`;
+/** Title tag only (50-60 chars); JSON-LD keeps the short name above. */
+const metaTitle = `How ${site.name} Works: Checks, Sources, Estimate Requests`;
 const description =
   `How ${site.name} picks and checks the roofing companies it lists in Dayton, Columbus, and Cincinnati, and where estimate requests go. No copied ratings.`;
 
 export const metadata: Metadata = {
-  title,
+  title: metaTitle,
   description,
   alternates: { canonical: PATH },
-  ...shareMeta(title, description, PATH),
+  ...shareMeta(metaTitle, description, PATH),
 };
 
 function pageUrl(path: string): string {
