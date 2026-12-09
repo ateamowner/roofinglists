@@ -13,4 +13,9 @@ export const pageBlockRegistry: Record<string, string> = {
   "fairborn-oh:roof-inspection": "nearby-beavercreek-inspection-link-2026-12",
   "kettering-oh:roof-inspection": "nearby-beavercreek-inspection-link-2026-12",
   "bellbrook-oh:roof-inspection": "nearby-beavercreek-inspection-link-2026-12",
+  "kettering-oh:roof-repair": "kettering-roof-repair-2026-12",
+  "dublin-oh:roof-repair": "dublin-roof-repair-2026-12",
+  "pickerington-oh:hub": "pickerington-hub-2026-12",
+  "dayton-oh:hub": "dayton-hub-2026-12",
+  "columbus-oh:hub": "columbus-hub-links-2026-12",
 };

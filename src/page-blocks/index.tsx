@@ -3,6 +3,11 @@ import type { City, Service } from "@/config/site";
 import type { Faq } from "@/lib/content";
 import * as beavercreekRoofInspection202612 from "./beavercreek-roof-inspection-2026-12";
 import * as nearbyBeavercreekInspectionLink202612 from "./nearby-beavercreek-inspection-link-2026-12";
+import * as ketteringRoofRepair202612 from "./kettering-roof-repair-2026-12";
+import * as dublinRoofRepair202612 from "./dublin-roof-repair-2026-12";
+import * as pickeringtonHub202612 from "./pickerington-hub-2026-12";
+import * as daytonHub202612 from "./dayton-hub-2026-12";
+import * as columbusHubLinks202612 from "./columbus-hub-links-2026-12";
 import { pageBlockRegistry } from "./registry";
 
 /** A page-specific block: optional title/H1/meta, cost lines, section, and FAQ edits. */
@@ -21,6 +26,11 @@ export type PageBlock = {
 const blocks: Record<string, PageBlock> = {
   "beavercreek-roof-inspection-2026-12": beavercreekRoofInspection202612,
   "nearby-beavercreek-inspection-link-2026-12": nearbyBeavercreekInspectionLink202612,
+  "kettering-roof-repair-2026-12": ketteringRoofRepair202612,
+  "dublin-roof-repair-2026-12": dublinRoofRepair202612,
+  "pickerington-hub-2026-12": pickeringtonHub202612,
+  "dayton-hub-2026-12": daytonHub202612,
+  "columbus-hub-links-2026-12": columbusHubLinks202612,
 };
 
 function blockFor(key: string): PageBlock | undefined {
