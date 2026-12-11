@@ -1197,3 +1197,42 @@ export const costGuide = {
   disclaimer:
     "These are national published ranges, not a Dayton-area or city-specific survey. RoofingLists does not invent city-specific dollar amounts. Size, pitch, material (asphalt vs slate), ice-dam work, and access change the number.",
 } as const;
+
+/**
+ * Site identity (AIO, 2026-12-11). One sentence that says what the site is,
+ * where it covers, and how companies get listed. Used on the homepage,
+ * About, How RoofingLists works, llms.txt and the Organization JSON-LD.
+ *
+ * TODO(Anthony): set `operator` to who runs RoofingLists (person or company
+ * name, as you want it shown). Left null on purpose so nothing is invented;
+ * while null, the sentence simply leaves the "run by" part out.
+ * TODO(Anthony): add real profile URLs to `sameAs` (Google Business Profile,
+ * LinkedIn, Facebook) once they exist. None were found on 2026-12-11.
+ */
+export const identity = {
+  operator: null as string | null,
+  areaLabel:
+    "Dayton and the Miami Valley, Ohio, plus Columbus / Franklin County and Cincinnati / Hamilton County",
+  areaServed: [
+    "Dayton, OH",
+    "Miami Valley, OH",
+    "Columbus, OH",
+    "Cincinnati, OH",
+  ],
+  listingMethod:
+    "Ohio has no state roofing license, so a company is listed only after we check its own website and its BBB profile for its name, address, phone, services and the cities it serves. Listings are free; paid spots, when they exist, are labeled.",
+  /** Look-alike sites that ChatGPT and Perplexity confused with this one (week-8 audit, 2026-12-10). */
+  notAffiliatedWith: ["TheRoofingList.com", "RoofLists.com"],
+  sameAs: [] as string[],
+};
+
+export function identitySentence() {
+  const runBy = identity.operator ? `, run by ${identity.operator},` : "";
+  return `${site.name} (${site.domain})${runBy} is an independent directory of roofing companies serving ${identity.areaLabel}. ${identity.listingMethod}`;
+}
+
+export function notAffiliatedLine() {
+  return identity.notAffiliatedWith.length
+    ? `Not affiliated with ${identity.notAffiliatedWith.join(" or ")}.`
+    : "";
+}
