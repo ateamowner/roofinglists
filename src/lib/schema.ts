@@ -1,4 +1,6 @@
 import {
+  identity,
+  identitySentence,
   lockedH1,
   site,
   type City,
@@ -54,7 +56,9 @@ export function organizationSchema() {
     alternateName: site.name,
     url,
     email: site.email,
-    description: site.description,
+    description: `${identitySentence()} Not a roofing contractor.`,
+    areaServed: identity.areaServed.map((name) => ({ "@type": "Place", name })),
+    ...(identity.sameAs.length ? { sameAs: identity.sameAs } : {}),
     knowsAbout: "Roofing directory",
   };
 }

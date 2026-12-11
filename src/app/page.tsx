@@ -23,6 +23,8 @@ import {
 } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
 import { HeroArt } from "@/theme/hero-art";
+import { IdentityLine } from "@/components/identity-line";
+import Link from "next/link";
 
 const title = `Roofing Companies in Dayton, Columbus & Cincinnati`;
 const description =
@@ -75,6 +77,20 @@ export default function HomePage() {
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6">
+      <section id="about-this-directory" className="mt-10 max-w-3xl">
+        <IdentityLine />
+        <p className="mt-3 text-base leading-7">
+          Comparing Dayton roofers?{" "}
+          <Link href="/best-roofing-companies-dayton-oh-2027/" className="underline">
+            Best roofing companies in Dayton, OH (2027)
+          </Link>{" "}
+          lists every Dayton company we checked, A to Z. Full method:{" "}
+          <Link href="/how-we-list/" className="underline">
+            how RoofingLists works
+          </Link>
+          .
+        </p>
+      </section>
       <CityCardGrid
         regions={cityRegionOrder.map((region) => {
           const copy = cityRegionHeadings[region];
