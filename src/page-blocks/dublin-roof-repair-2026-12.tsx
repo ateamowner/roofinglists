@@ -18,7 +18,7 @@ export function pageTitle(): string {
 }
 
 export function metaDescription(): string {
-  return "Storm damage or a roof leak in Dublin, OH? Compare the listed roofers, J.F. Baker's Sons, Muth & Company and Allied Roofing, with BBB links and a free form.";
+  return "Storm damage or a roof leak in Dublin, OH? Compare J.F. Baker's Sons, Muth & Company and Allied Roofing, with BBB links and a free form.";
 }
 
 export function Section({ city }: { city: City }) {

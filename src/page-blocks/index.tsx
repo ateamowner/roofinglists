@@ -8,13 +8,16 @@ import * as dublinRoofRepair202612 from "./dublin-roof-repair-2026-12";
 import * as pickeringtonHub202612 from "./pickerington-hub-2026-12";
 import * as daytonHub202612 from "./dayton-hub-2026-12";
 import * as columbusHubLinks202612 from "./columbus-hub-links-2026-12";
+import * as bellbrookRoofRepair202612 from "./bellbrook-roof-repair-2026-12";
+import * as bellbrookStormDamage202612 from "./bellbrook-storm-damage-2026-12";
+import * as shortMeta202612 from "./short-meta-2026-12";
 import { pageBlockRegistry } from "./registry";
 
 /** A page-specific block: optional title/H1/meta, cost lines, section, and FAQ edits. */
 export type PageBlock = {
   pageTitle?: () => string;
   lockedH1?: () => string;
-  metaDescription?: (listingCount: number) => string;
+  metaDescription?: (listingCount: number, city: City, service: Service) => string;
   costLead?: (fallback: string) => string;
   CostLines?: () => ReactNode;
   Section?: (props: { city: City }) => ReactNode;
@@ -31,6 +34,9 @@ const blocks: Record<string, PageBlock> = {
   "pickerington-hub-2026-12": pickeringtonHub202612,
   "dayton-hub-2026-12": daytonHub202612,
   "columbus-hub-links-2026-12": columbusHubLinks202612,
+  "bellbrook-roof-repair-2026-12": bellbrookRoofRepair202612,
+  "bellbrook-storm-damage-2026-12": bellbrookStormDamage202612,
+  "short-meta-2026-12": shortMeta202612,
 };
 
 function blockFor(key: string): PageBlock | undefined {
@@ -56,7 +62,7 @@ export function pageBlockDescription(
   listingCount: number,
   fallback: string
 ): string {
-  return blockFor(serviceKey(city, service))?.metaDescription?.(listingCount) ?? fallback;
+  return blockFor(serviceKey(city, service))?.metaDescription?.(listingCount, city, service) ?? fallback;
 }
 
 export function pageBlockFaqs(city: City, service: Service, base: Faq[]): Faq[] {

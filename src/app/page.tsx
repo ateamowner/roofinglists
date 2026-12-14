@@ -26,7 +26,7 @@ import { HeroArt } from "@/theme/hero-art";
 
 const title = `Roofing Companies in Dayton, Columbus & Cincinnati`;
 const description =
-  site.description;
+  "Verified roofing companies in Dayton, Columbus and Cincinnati, checked against each company's own site and BBB profile. No copied ratings.";
 
 export const metadata: Metadata = {
   title,
