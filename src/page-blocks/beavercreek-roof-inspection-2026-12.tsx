@@ -51,7 +51,7 @@ function Cite({ label, href }: { label: string; href: string }) {
   );
 }
 
-const TITLE = "Best Beavercreek Roof Inspection Services, OH (2026)";
+const TITLE = `Best Beavercreek Roof Inspection Services, OH (${site.year})`;
 
 export function pageTitle(): string {
   return TITLE;

@@ -17,7 +17,21 @@ export const site = {
   formAction: "https://formsubmit.co/owner@ateamcontractings.com",
   formRedirect: "https://roofinglists.com/request-sent/",
   tagline: "A directory of roofing companies. Not the contractor on the listing.",
-  year: 2026,
+  /** Year label in titles, H1s and link text (2027 seasonal refresh, draft 01). */
+  year: 2027,
+  /**
+   * Footer copyright year: the build year in US Eastern time, never earlier
+   * than 2026 (2027 seasonal refresh, draft 01).
+   */
+  copyrightYear: Math.max(
+    2026,
+    Number(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+      }).format(new Date()),
+    ),
+  ),
   description:
     "Verified roofing companies in Dayton, Columbus, and Cincinnati, checked against each company's own site and BBB profile. No copied ratings. Not a contractor.",
   disclosure:

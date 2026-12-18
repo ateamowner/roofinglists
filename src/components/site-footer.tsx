@@ -72,7 +72,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border px-4 py-4 text-center text-xs text-muted-foreground">
-        © {site.year} {site.legalName}.
+        © {site.copyrightYear} {site.legalName}.
       </div>
     </footer>
   );
