@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { IdentityLine } from "@/components/identity-line";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -58,6 +59,7 @@ export default function HowWeListPage() {
       <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight">
         How RoofingLists works
       </h1>
+      <IdentityLine className="mt-4" />
       <p className="mt-4 leading-7">
         RoofingLists is an independent directory of roofing companies in
         Dayton / Miami Valley, Columbus / Franklin County and Cincinnati /

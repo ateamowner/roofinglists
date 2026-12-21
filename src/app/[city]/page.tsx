@@ -134,6 +134,15 @@ export default async function CityHubPage({
             ))
           )}
           <PageBlockHubNote city={city} />
+          {city.slug === "dayton-oh" ? (
+            <p className="mt-4 text-base leading-[26px]">
+              Comparing companies? See{" "}
+              <Link href="/best-roofing-companies-dayton-oh-2027/" className="underline underline-offset-2">
+                best roofing companies in Dayton for 2027
+              </Link>
+              , every Dayton roofer we checked, A to Z.
+            </p>
+          ) : null}
           <Disclosure city={city} className="mt-4" />
 
           {roofRepair ? (
