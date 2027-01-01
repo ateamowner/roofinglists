@@ -51,7 +51,7 @@ function Cite({ label, href }: { label: string; href: string }) {
 }
 
 export function costLead(): string {
-  return "Professional roof replacement costs about $9,607 on average nationally. Roof repair (general): $395 to $1,971 for most homeowners; national average $1,176 (Angi, 2026, based on 32,999 projects).";
+  return "Professional roof replacement costs about $9,607 on average nationally. Roof repair (general): $395 to $1,972 for most homeowners; national average $1,177 (Angi, 2026, based on 32,999 projects).";
 }
 
 export function CostLines() {
@@ -168,7 +168,7 @@ export function faqs(city: City, base: Faq[]): Faq[] {
       out.push(
         {
           ...faq,
-          answer: `${site.name} does not publish a ${city.name}-specific price. The only dollar ranges we cite are national: roof replacement about $9,607 on average, and roof repair typically $395 to $1,971 for most homeowners, national average $1,176 (Angi, 2026, based on 32,999 projects). Your job may be outside that range. Ask the company for a written number.`,
+          answer: `${site.name} does not publish a ${city.name}-specific price. The only dollar ranges we cite are national: roof replacement about $9,607 on average, and roof repair typically $395 to $1,972 for most homeowners, national average $1,177 (Angi, 2026, based on 32,999 projects). Your job may be outside that range. Ask the company for a written number.`,
         },
         added
       );
