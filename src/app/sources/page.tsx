@@ -33,7 +33,7 @@ const sources = [
     name: "Angi, How Much Does Roof Repair Cost? (2026)",
     href: "https://www.angi.com/articles/how-much-do-roof-repairs-cost.htm",
     usedFor:
-      "Updated national roof repair range ($395 to $1,971, average $1,176, based on 32,999 projects) on roof-repair and storm-damage pages.",
+      "Updated national roof repair range ($395 to $1,972, average $1,177, based on 32,999 projects) on roof-repair and storm-damage pages.",
   },
   {
     name: "Angi 2026 roof replacement",
